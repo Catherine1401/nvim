@@ -101,6 +101,19 @@ end
 -- Diffview chỉ đọc; gf mở khoá file thật rồi nhảy tới dòng đang đứng để sửa
 local edit_keymap = { "n", "gf", function() require("config.diff_lsp").goto_edit() end, { desc = "Mở file thật để sửa" } }
 
+-- r ở panel hay view đều nới rộng file panel để đọc đủ tên file dài, bấm lại thu về độ rộng mặc định
+local width_keymap = { "n", "r", function()
+	local view = require("diffview.lib").get_current_view()
+	local win = view and view.panel and view.panel.winid
+	if not (win and vim.api.nvim_win_is_valid(win)) then
+		return
+	end
+	local width = vim.api.nvim_win_get_width(win) > 35 and 35 or 60
+	vim.api.nvim_win_set_width(win, width)
+	-- Panel có winfixwidth nên chỉ các pane diff được chia đều lại phần còn lại
+	vim.cmd("wincmd =")
+end, { desc = "Bật/tắt nới rộng file panel" } }
+
 return {
 	"sindrets/diffview.nvim",
 	cmd = { "DiffviewOpen", "DiffviewFileHistory", "DiffviewClose" },
@@ -132,10 +145,12 @@ return {
 		},
 		-- Merge tool: ours và theirs chia đôi ở trên, file kết quả nằm riêng ở dưới
 		view = { merge_tool = { layout = "diff3_mixed" } },
+		-- Panel lịch sử nằm bên trái ngang hàng hai pane diff thay vì chồng ở dưới
+		file_history_panel = { win_config = { position = "left", width = 35 } },
 		keymaps = {
-			view = vim.list_extend({ close_keymap, edit_keymap }, choose_keymaps()),
-			file_panel = { close_keymap, edit_keymap },
-			file_history_panel = { close_keymap, edit_keymap },
+			view = vim.list_extend({ close_keymap, edit_keymap, width_keymap }, choose_keymaps()),
+			file_panel = { close_keymap, edit_keymap, width_keymap },
+			file_history_panel = { close_keymap, edit_keymap, width_keymap },
 		},
 	},
 	keys = {
