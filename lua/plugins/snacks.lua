@@ -1,5 +1,9 @@
 return {
 	"folke/snacks.nvim",
+	init = function()
+		-- Đưa shim bin/inkscape lên PATH để magick vẽ SVG bằng rsvg-convert
+		vim.env.PATH = vim.fn.stdpath("config") .. "/bin:" .. vim.env.PATH
+	end,
 	---@type snacks.Config
 	opts = {
 		image = {

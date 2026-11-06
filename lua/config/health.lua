@@ -28,6 +28,7 @@ local TOOLS = {
 	{ names = { "ibus", "fcitx5-remote" }, level = "optional", why = "Vietnamese input switching (im-select.nvim)" },
 	{ names = { "claude" }, level = "optional", why = "claudecode.nvim" },
 	{ names = { "codex" }, level = "optional", why = "neovim-codex" },
+	{ names = { "rsvg-convert" }, level = "optional", why = "correct SVG rendering in snacks.image (via bin/inkscape)" },
 }
 
 local function find_tool(names)

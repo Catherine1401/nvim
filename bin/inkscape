@@ -1,0 +1,12 @@
+#!/bin/sh
+# ImageMagick gọi inkscape để đọc SVG; chuyển sang rsvg-convert vì MSVG nội bộ vẽ sai clip-path
+src=$1
+shift
+for arg in "$@"; do
+	case $arg in
+		--export-filename=*) out=${arg#*=} ;;
+		--export-dpi=*) dpi=${arg#*=} ;;
+	esac
+done
+zoom=$(awk "BEGIN { print ${dpi:-96} / 96 }")
+exec rsvg-convert -z "$zoom" -f png -o "$out" "$src"
