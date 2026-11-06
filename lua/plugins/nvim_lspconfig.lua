@@ -47,6 +47,7 @@ local function setup_mason()
 			"marksman",
 			"clangd",
 			"nil_ls",
+			"just-lsp",
 
 			-- Formatters & Linters
 			"prettier", -- Formatter cho JSON/YAML/Markdown
