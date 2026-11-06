@@ -6,9 +6,9 @@ return {
 
 		-- Cấu hình plugin
 		opts = {
-			-- Ưu tiên zsh nếu có trong PATH, không thì dùng shell hệ thống ($SHELL).
-			-- Không hardcode để config chạy được trên máy không cài zsh.
-			shell = vim.fn.exepath("zsh") ~= "" and vim.fn.exepath("zsh") or vim.o.shell,
+			-- Ưu tiên fish nếu có trong PATH, không thì dùng shell hệ thống ($SHELL).
+			-- Không hardcode để config chạy được trên máy không cài fish.
+			shell = vim.fn.exepath("fish") ~= "" and vim.fn.exepath("fish") or vim.o.shell,
 
 			-- 1. Kích thước (Size):
 			size = function(term)
