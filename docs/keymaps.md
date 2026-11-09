@@ -123,6 +123,8 @@ To search only some folders of a project, put a whitelist `.ignore` file at its 
 
 `gopls` is started by go.nvim and uses the LSP keymaps above: `gd` definition, `gi` implementation, `K` signature and docs, `grr` usages, `grn` rename across files, `gra` code actions (Extract variable, Extract function, Inline call). Saving a Go file runs `goimports` (format plus imports).
 
+Saving a Dart file never blocks: the file is written immediately, then dartls formats the buffer and runs `source.fixAll` (Fix All) in the background and writes again if anything changed (`lua/config/flutter/save.lua`). Leaving insert mode does not save. Bloc code actions (`gra` on a widget: Wrap with BlocBuilder/Listener/Provider/Selector/Consumer) come from none-ls, which `flutter_bloc.lua` sets up.
+
 ### Debug (`k`)
 | Keys | Action |
 |---|---|

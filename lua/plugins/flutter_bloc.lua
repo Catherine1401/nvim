@@ -8,4 +8,9 @@ return {
 		use_sealed_classes = false,
 		enable_code_actions = true,
 	},
+	config = function(_, opts)
+		-- none-ls phải setup thì mới tạo client null-ls cung cấp code action của bloc
+		require("null-ls").setup()
+		require("flutter-bloc").setup(opts)
+	end,
 }
