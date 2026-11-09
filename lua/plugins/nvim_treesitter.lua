@@ -27,6 +27,7 @@ return {
 				"markdown_inline",
 				"python",
 				"dart", -- Flutter
+				"just",
 			}
 
 			local installed = require("nvim-treesitter").get_installed("parsers")

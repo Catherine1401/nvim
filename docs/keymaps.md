@@ -125,6 +125,17 @@ To search only some folders of a project, put a whitelist `.ignore` file at its 
 
 Saving a Dart file never blocks: the file is written immediately, then dartls formats the buffer and runs `source.fixAll` (Fix All) in the background and writes again if anything changed (`lua/config/flutter/save.lua`). Leaving insert mode does not save. Bloc code actions (`gra` on a widget: Wrap with BlocBuilder/Listener/Provider/Selector/Consumer) come from none-ls, which `flutter_bloc.lua` sets up.
 
+### Just (`s`)
+| Keys | Action |
+|---|---|
+| `ss` | Pick a recipe of the `justfile` in the current directory and run it |
+| `sr` | Run the `default` recipe (errors if the `justfile` has none) |
+| `sq` | Stop the running recipe |
+| `sc` | Create a template `justfile` (asks before overwriting) |
+| `sl` | Toggle the output (quickfix) window |
+
+A recipe with parameters asks for each value, prefilled with its default; a variadic `*ARGS` needs a non-empty value. Output goes to the quickfix list, which opens at the bottom when any recipe starts (focus stays in the code window) and follows the output; only one recipe runs at a time.
+
 ### Debug (`k`)
 | Keys | Action |
 |---|---|

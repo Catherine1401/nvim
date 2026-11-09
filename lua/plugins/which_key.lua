@@ -52,6 +52,7 @@ return {
 					{ "<leader>j", group = "Go" },
 					{ "<leader>k", group = "Debug" },
 					{ "<leader>h", group = "Notebook" },
+					{ "<leader>s", group = "Just" },
 				},
 			},
 		},
