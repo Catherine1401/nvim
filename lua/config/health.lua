@@ -21,6 +21,7 @@ local TOOLS = {
 	{ names = { "gopls" }, level = "optional", why = "Go language server" },
 	{ names = { "goimports" }, level = "optional", why = "Go format on save" },
 	{ names = { "dlv" }, level = "optional", why = "Go debugging" },
+	{ names = { "phpantom_lsp" }, level = "optional", why = "PHP language server (not on Mason; download the release binary into ~/.local/bin)" },
 	{ names = { "flutter" }, level = "optional", why = "Flutter development" },
 	{ names = { "dart" }, level = "optional", why = "Flutter development" },
 	{ names = { "adb" }, level = "optional", why = "Flutter on Android (avoids the ANR dialog while debugging)" },

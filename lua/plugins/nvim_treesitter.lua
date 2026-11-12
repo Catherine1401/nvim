@@ -34,6 +34,10 @@ return {
 				"html",
 				"css",
 				"scss",
+				-- PHP (tusami)
+				"php",
+				"phpdoc",
+				"javascript",
 			}
 
 			local installed = require("nvim-treesitter").get_installed("parsers")

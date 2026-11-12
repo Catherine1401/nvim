@@ -72,6 +72,19 @@ local function setup_mason()
 	})
 end
 
+-- PHP: phpantom_lsp không có trên mason nên chỉ bật khi binary đã nằm trong PATH
+local function setup_php(capabilities)
+	if vim.fn.executable("phpantom_lsp") ~= 1 then
+		return
+	end
+	vim.lsp.config("phpantom_lsp", {
+		capabilities = capabilities,
+		-- Repo tusami không có .git hay composer.json nên lấy phpunit.xml và packages.js làm gốc
+		root_markers = { ".phpantom.toml", "composer.json", "phpunit.xml", "packages.js", ".git" },
+	})
+	vim.lsp.enable("phpantom_lsp")
+end
+
 -- Cấu hình chi tiết từng server LSP
 local function setup_servers(capabilities)
 	-- ======================================================================
@@ -233,6 +246,7 @@ return {
 			local capabilities = build_capabilities()
 			setup_mason()
 			setup_servers(capabilities)
+			setup_php(capabilities)
 			setup_diagnostics()
 			setup_lsp_keymaps()
 		end,
