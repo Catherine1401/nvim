@@ -21,4 +21,13 @@ return {
 		-- Mở quickfix cho mọi task, không chỉ task lỗi hoặc task tên run
 		open_qf_on_any = true,
 	},
+	config = function(_, opts)
+		require("just").setup(opts)
+		-- Plugin im lặng khi chạy task nên tự thêm thông báo bắt đầu/xong/lỗi/dừng
+		require("config.just_notify").setup()
+		-- Ô nhập tham số hiện mặc định trong ngoặc và để trống, nhập đè không phải xóa
+		require("config.just_args").setup()
+		-- Con trỏ vào quickfix khi chạy task, đóng quickfix thì về editor chứ không về neo-tree
+		require("config.just_focus").setup()
+	end,
 }

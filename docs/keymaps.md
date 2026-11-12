@@ -134,7 +134,7 @@ Saving a Dart file never blocks: the file is written immediately, then dartls fo
 | `sc` | Create a template `justfile` (asks before overwriting) |
 | `sl` | Toggle the output (quickfix) window |
 
-A recipe with parameters asks for each value, prefilled with its default; a variadic `*ARGS` needs a non-empty value. Output goes to the quickfix list, which opens at the bottom when any recipe starts (focus stays in the code window) and follows the output; only one recipe runs at a time.
+A recipe with parameters asks for each value; a parameter with a default shows it in brackets with an empty field (`mode [build]:`), so `<CR>` keeps the default and typing replaces it without deleting anything, while `<Esc>` cancels. A parameter without a default, such as a variadic `*ARGS`, needs a non-empty value. Output goes to the quickfix list, which opens at the bottom when any recipe starts, takes the cursor and follows the output; closing it (`q` or `sl`) returns the cursor to the code window, never to the file tree. A notification marks each step: running, finished (with the time taken), failed (with the exit code) or stopped. Only one recipe runs at a time.
 
 ### Debug (`k`)
 | Keys | Action |
