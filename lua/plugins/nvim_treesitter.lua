@@ -28,6 +28,12 @@ return {
 				"python",
 				"dart", -- Flutter
 				"just",
+				-- Angular (template htmlangular, TypeScript, style)
+				"angular",
+				"typescript",
+				"html",
+				"css",
+				"scss",
 			}
 
 			local installed = require("nvim-treesitter").get_installed("parsers")
@@ -38,6 +44,20 @@ return {
 			if #missing > 0 then
 				require("nvim-treesitter").install(missing, { summary = true })
 			end
+
+			-- Neovim chỉ nhận htmlangular theo nội dung 40 dòng đầu; template trong project có angular.json luôn là htmlangular
+			vim.filetype.add({
+				pattern = {
+					[".*%.component%.html"] = {
+						function(path)
+							if vim.fs.root(path, "angular.json") then
+								return "htmlangular"
+							end
+						end,
+						{ priority = 10 },
+					},
+				},
+			})
 
 			-- 2. BẬT HIGHLIGHT
 			-- Đây cũng là chỗ duy nhất chèn được ngưỡng file lớn: file to mà bật

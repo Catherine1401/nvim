@@ -49,6 +49,12 @@ local function setup_mason()
 			"nil_ls",
 			"just-lsp",
 
+			-- Angular (web-app dùng Angular 20, ghim server cùng đời)
+			{ "angular-language-server", version = "20.3.0" },
+			"vtsls",
+			"html-lsp",
+			"css-lsp",
+
 			-- Formatters & Linters
 			"prettier", -- Formatter cho JSON/YAML/Markdown
 			"markdownlint",
