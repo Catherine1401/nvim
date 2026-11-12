@@ -125,6 +125,20 @@ To search only some folders of a project, put a whitelist `.ignore` file at its 
 
 Saving a Dart file never blocks: the file is written immediately, then dartls formats the buffer and runs `source.fixAll` (Fix All) in the background and writes again if anything changed (`lua/config/flutter/save.lua`). Leaving insert mode does not save. Bloc code actions (`gra` on a widget: Wrap with BlocBuilder/Listener/Provider/Selector/Consumer) come from none-ls, which `flutter_bloc.lua` sets up.
 
+### Java (`l`, Java buffers only)
+| Keys | Action |
+|---|---|
+| `lr` | Run the application (asks which main class if there are several) |
+| `ls` | Stop the application |
+| `ll` | Toggle the run log window |
+| `lt` | Run the test under the cursor |
+| `lc` | Run the tests of the current class |
+| `ld` | Debug the test under the cursor |
+| `lb` | Build the workspace |
+| `lp` | Open the run profiles UI |
+
+`jdtls` is started by nvim-java together with the Spring Boot tools, and uses the LSP keymaps above. On the first Java file, mason downloads JDK 17, jdtls, java-test, java-debug-adapter and the Spring Boot tools, which can take a few minutes.
+
 ### Just (`s`)
 | Keys | Action |
 |---|---|
