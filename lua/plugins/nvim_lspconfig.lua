@@ -72,6 +72,11 @@ local function setup_mason()
 	})
 end
 
+-- Angular: chỉ chạy khi có angular.json hoặc nx.json, tránh attach vào repo React/Node thường
+local function setup_angular()
+	vim.lsp.config("angularls", { workspace_required = true })
+end
+
 -- PHP: phpantom_lsp không có trên mason nên chỉ bật khi binary đã nằm trong PATH
 local function setup_php(capabilities)
 	if vim.fn.executable("phpantom_lsp") ~= 1 then
@@ -244,6 +249,8 @@ return {
 		},
 		config = function()
 			local capabilities = build_capabilities()
+			-- Phải đặt trước setup_mason vì automatic_enable khởi động server ngay cho buffer đã mở
+			setup_angular()
 			setup_mason()
 			setup_servers(capabilities)
 			setup_php(capabilities)
