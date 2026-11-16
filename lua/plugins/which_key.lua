@@ -54,6 +54,7 @@ return {
 					{ "<leader>h", group = "Notebook" },
 					{ "<leader>s", group = "Just" },
 					{ "<leader>l", group = "Java" },
+					{ "<leader>p", group = "Android" },
 				},
 			},
 		},

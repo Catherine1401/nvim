@@ -31,6 +31,7 @@ return {
 				-- Angular (template htmlangular, TypeScript, style)
 				"angular",
 				"typescript",
+				"tsx", -- React Native (.tsx)
 				"html",
 				"css",
 				"scss",

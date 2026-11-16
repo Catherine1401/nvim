@@ -150,6 +150,18 @@ Saving a Dart file never blocks: the file is written immediately, then dartls fo
 
 A recipe with parameters asks for each value; a parameter with a default shows it in brackets with an empty field (`mode [build]:`), so `<CR>` keeps the default and typing replaces it without deleting anything, while `<Esc>` cancels. A parameter without a default, such as a variadic `*ARGS`, needs a non-empty value. Output goes to the quickfix list, which opens at the bottom when any recipe starts, takes the cursor and follows the output; closing it (`q` or `sl`) returns the cursor to the code window, never to the file tree. A notification marks each step: running, finished (with the time taken), failed (with the exit code) or stopped. Only one recipe runs at a time.
 
+### Android (`p`)
+| Keys | Action |
+|---|---|
+| `pm` | Open the Android menu (targets, tools, actions) |
+| `pb` | Build, install, launch and open logcat |
+| `pr` | Run the app on the selected target |
+| `ps` | Stop the running app |
+| `pl` | Open the logcat dock |
+| `pg` | Browse and run Gradle tasks |
+
+Provided by `android-nvim-plugin`; its default `<leader>a*` mappings are disabled because `a` belongs to Claude Code. It finds the Gradle root by walking up from the current file; for React Native projects it also uses the `android/` folder (with `settings.gradle`) found in any parent directory, so the keys work from `src/` files too. It needs the Android SDK tools and `adb`.
+
 ### Debug (`k`)
 | Keys | Action |
 |---|---|

@@ -39,6 +39,12 @@ return {
 				yaml = { "prettier" },
 				markdown = { "prettier" },
 
+				-- === JAVASCRIPT / TYPESCRIPT (React Native) ===
+				javascript = { "prettier" },
+				javascriptreact = { "prettier" },
+				typescript = { "prettier" },
+				typescriptreact = { "prettier" },
+
 				-- === PYTHON ===
 				-- Chạy tuần tự: Sắp xếp import (isort) -> Format code (black)
 				python = { "isort", "black" },
