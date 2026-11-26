@@ -87,6 +87,18 @@ end
 -- Phím q đóng diffview ở mọi cửa sổ của nó
 local close_keymap = { "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Đóng diffview" } }
 
+-- Diffview gọi attach_buffer không kèm keymap cho buffer null (view rỗng) nên q mất tác dụng; gắn lại mỗi lần buffer đó hiện ra
+local function map_close_on_null_buffer()
+	vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
+		group = vim.api.nvim_create_augroup("DiffviewNullClose", { clear = true }),
+		pattern = "diffview://null",
+		callback = function(args)
+			local opts = vim.tbl_extend("force", close_keymap[4], { buffer = args.buf, silent = true, nowait = true })
+			vim.keymap.set(close_keymap[1], close_keymap[2], close_keymap[3], opts)
+		end,
+	})
+end
+
 -- Chọn ours/theirs/base/cả ba/xoá cho khối xung đột, có báo khi con trỏ chưa ở trong khối
 local function choose_keymaps()
 	local keys = { co = "ours", ct = "theirs", cb = "base", ca = "all", dx = "none" }
@@ -120,6 +132,7 @@ return {
 	config = function(_, opts)
 		require("diffview").setup(opts)
 		require("config.diff_lsp").setup()
+		map_close_on_null_buffer()
 	end,
 	opts = {
 		hooks = {
