@@ -113,10 +113,10 @@ return {
 
 				-- 3. Hướng dẫn Widget (Widget Guides)
 				-- Vẽ đường kẻ nối Widget cha với con dựa trên notification flutter/outline
-				-- của dartls, tính lại mỗi lần buffer đổi -> rất nặng trên project lớn.
-				-- Tắt để tránh đơ khi mở/sửa file Dart.
+				-- của dartls (màu trắng theo Normal) để phân biệt phạm vi từng widget.
+				-- Lưu ý: tính lại mỗi lần buffer đổi, có thể nặng trên project lớn.
 				widget_guides = {
-					enabled = false,
+					enabled = true,
 				},
 
 				-- 4. Closing Tags (Tự động hiện chú thích đóng ngoặc)
@@ -201,6 +201,22 @@ return {
 			-- Nhóm LSP & Dart
 			{ "<leader>rp", "<cmd>FlutterPubGet<cr>", desc = "Chạy pub get" },
 			{ "<leader>rm", "<cmd>FlutterRename<cr>", desc = "Đổi tên symbol (rename)" },
+			{
+				"<leader>ra",
+				function()
+					vim.notify("Flutter: đang phân tích lại (reanalyze)...", vim.log.levels.INFO)
+					vim.cmd("FlutterReanalyze")
+				end,
+				desc = "Phân tích lại (reanalyze)",
+			},
+			{
+				"<leader>rx",
+				function()
+					vim.notify("Flutter: đang khởi động lại dartls...", vim.log.levels.INFO)
+					vim.cmd("FlutterLspRestart")
+				end,
+				desc = "Khởi động lại dartls",
+			},
 		},
 	},
 }
