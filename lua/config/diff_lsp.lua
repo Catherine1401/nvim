@@ -45,14 +45,25 @@ local function attach_clients(buf)
 	end
 end
 
+-- Đổi tên buffer làm nvim tạo buffer rỗng mang tên cũ; xoá nó kẻo diffview mở lại tìm theo tên rồi dùng buffer rỗng (bên trái đỏ cả cột)
+local function wipe_old_name_buffer(old_name, buf)
+	for _, other in ipairs(vim.api.nvim_list_bufs()) do
+		if other ~= buf and vim.api.nvim_buf_get_name(other) == old_name then
+			pcall(vim.api.nvim_buf_delete, other, { force = true })
+		end
+	end
+end
+
 local function prepare_shadow(buf)
-	local path, rev = parse_name(vim.api.nvim_buf_get_name(buf))
+	local old_name = vim.api.nvim_buf_get_name(buf)
+	local path, rev = parse_name(old_name)
 	if not path then
 		return
 	end
 	shadows[buf] = true
 	vim.b[buf].diff_origin = { path = path, rev = rev }
 	vim.api.nvim_buf_set_name(buf, shadow_name(path, rev, buf))
+	wipe_old_name_buffer(old_name, buf)
 	-- nowrite để nvim không coi buffer đã đổi tên là có thay đổi cần ghi (tránh E445 khi đóng)
 	vim.bo[buf].buftype = "nowrite"
 	attach_clients(buf)
