@@ -42,6 +42,8 @@ return {
 				-- Rust (rustaceanvim, crates.nvim)
 				"rust",
 				"toml",
+				-- Git
+				"gitignore",
 			}
 
 			local installed = require("nvim-treesitter").get_installed("parsers")

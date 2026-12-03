@@ -58,6 +58,9 @@ local function setup_mason()
 			-- Rust: debug adapter, rustaceanvim tự nhận codelldb của mason
 			"codelldb",
 
+			-- TOML: LSP và format cho mọi file .toml (Cargo.toml, rust-analyzer.toml...)
+			"taplo",
+
 			-- Formatters & Linters
 			"prettier", -- Formatter cho JSON/YAML/Markdown
 			"markdownlint",
