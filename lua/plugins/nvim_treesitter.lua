@@ -39,6 +39,9 @@ return {
 				"php",
 				"phpdoc",
 				"javascript",
+				-- Rust (rustaceanvim, crates.nvim)
+				"rust",
+				"toml",
 			}
 
 			local installed = require("nvim-treesitter").get_installed("parsers")

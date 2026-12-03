@@ -55,6 +55,7 @@ return {
 					{ "<leader>s", group = "Just" },
 					{ "<leader>l", group = "Java" },
 					{ "<leader>p", group = "Android" },
+					{ "<leader>u", group = "Rust" },
 				},
 			},
 		},

@@ -140,6 +140,22 @@ Saving a Dart file never blocks: the file is written immediately, then dartls fo
 
 `jdtls` is started by nvim-java together with the Spring Boot tools, and uses the LSP keymaps above. On the first Java file, mason downloads JDK 17, jdtls, java-test, java-debug-adapter and the Spring Boot tools, which can take a few minutes.
 
+### Rust (`u`, Rust and `Cargo.toml` buffers only)
+| Keys | Action |
+|---|---|
+| `ur` / `ut` | Pick and run a target / a test |
+| `ud` | Pick a target to debug (needs `codelldb`, installed by Mason) |
+| `ua` | Code actions, grouped as rust-analyzer sends them |
+| `uh` | Hover with actions (run, debug, go to) |
+| `ue` | Expand the macro under the cursor recursively |
+| `ux` | Explain the next diagnostic that has an error code (rustc error index) |
+| `ug` | Show the next diagnostic fully rendered, as `cargo build` prints it |
+| `uc` / `uo` / `up` | Open `Cargo.toml` / docs.rs for the symbol / the parent module |
+| `uv` / `uf` | `Cargo.toml`: versions popup / features popup of the crate under the cursor |
+| `uu` / `un` | `Cargo.toml`: update every crate to the newest compatible version / upgrade every crate to the newest version |
+
+`rust-analyzer` is started by rustaceanvim (not by Mason or nvim-lspconfig) and uses the LSP keymaps above; install it with `rustup component add rust-analyzer`. In `Cargo.toml`, crates.nvim runs an in-process language server: completion of crate versions and features, `K` crate info, and `gra` code actions to update or upgrade a single crate. Debug targets are loaded into nvim-dap when rust-analyzer attaches, so `kc` also starts a Rust debug session.
+
 ### Just (`s`)
 | Keys | Action |
 |---|---|

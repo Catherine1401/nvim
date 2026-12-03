@@ -55,6 +55,9 @@ local function setup_mason()
 			"html-lsp",
 			"css-lsp",
 
+			-- Rust: debug adapter, rustaceanvim tự nhận codelldb của mason
+			"codelldb",
+
 			-- Formatters & Linters
 			"prettier", -- Formatter cho JSON/YAML/Markdown
 			"markdownlint",
