@@ -306,6 +306,7 @@ While several cursors exist:
 
 ## Notes
 
+- Selection menus (`vim.ui.select`, such as the target list of `<leader>ur` / `ut` / `ud` or the Flutter device list) open the snacks picker: type to filter, move with the arrow keys or `<C-n>` / `<C-p>`, `<CR>` to pick, `<C-c>` or `<Esc>` twice to cancel.
 - Marks use the default `marks.nvim` mappings (`m` plus a key, `dm` plus a key).
 - `gc`, `gb`, `ys` and `yS` are operators and always wait for the next key.
 - Diffview buffers are read-only. The old-revision side is renamed to a sibling path (`lua/config/diff_lsp.lua`) so running LSP clients attach and all LSP keymaps work there. `gf` in diffview opens the real file at the cursor line for editing; `Ctrl-o` walks back through that file's jumplist and finally returns to the exact diffview window and cursor where `gf` was pressed (each `gf` remembers its own origin, so repeated `gv` → `gf` nest correctly). The real file is locked only while its diffview tab is current, so it stays editable in the edit tab and its LSP keymaps are restored when you switch back. `gf` never overwrites a scratch tab such as the Flutter log (`<leader>rl`): it opens the file in the previous tab that holds a real file window, or in a new tab when there is none. Diffview windows start with an empty jumplist, so `Ctrl-o` inside diffview never swaps the diff window to an unrelated buffer.

@@ -84,7 +84,8 @@ return {
 		init = function() package.loaded["flutter-tools.vm_service"] = require("config.flutter.vm_service") end,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			"stevearc/dressing.nvim", -- Giúp menu chọn thiết bị đẹp hơn (UI Select)
+			-- dressing chỉ còn lo ô nhập (vim.ui.input); menu chọn để snacks picker xử lý như mọi filetype
+			{ "stevearc/dressing.nvim", opts = { select = { enabled = false } } },
 			"mfussenegger/nvim-dap", -- Hỗ trợ Debugger
 		},
 		config = function()

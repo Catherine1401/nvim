@@ -28,6 +28,8 @@ return {
 				"svg", -- thêm dòng này
 			},
 		},
+		-- Menu chọn (vim.ui.select, ví dụ <leader>ur) dùng picker của snacks: gõ để lọc, <CR> để chọn
+		picker = { ui_select = true },
 		-- các module khác của bạn giữ nguyên...
 	},
 }
