@@ -131,6 +131,50 @@ local function check_groups(found)
 	end
 end
 
+-- Dòng thêm mới trong lua/ so với HEAD (diff và file chưa track), dạng { file, text }
+local function added_lines()
+	local lines, file = {}, nil
+	for _, line in ipairs(vim.fn.systemlist({ "git", "-C", ROOT, "diff", "HEAD", "-U0", "--", "lua" })) do
+		file = line:match("^%+%+%+ b/(.+)") or file
+		if line:match("^%+") and not line:match("^%+%+%+") then
+			table.insert(lines, { file = file, text = line:sub(2) })
+		end
+	end
+	for _, path in ipairs(vim.fn.systemlist({ "git", "-C", ROOT, "ls-files", "--others", "--exclude-standard", "--", "lua" })) do
+		for _, text in ipairs(vim.fn.readfile(ROOT .. "/" .. path)) do
+			table.insert(lines, { file = path, text = text })
+		end
+	end
+	return lines
+end
+
+-- Tập lhs keymap trong một dòng (khóa là lhs): chuỗi <leader>, keymap.set và key spec lazy ở đầu dòng
+local function line_lhs(text)
+	local found = {}
+	for _, pattern in ipairs({ '"(' .. LEADER .. '[^"%s]+)"', 'keymap%.set%(%s*[^,]+,%s*"([^"]+)"' }) do
+		for lhs in text:gmatch(pattern) do
+			found[lhs] = true
+		end
+	end
+	local spec = text:match('^%s*{%s*"([^"/]+)"%s*,')
+	if spec then
+		found[spec] = true
+	end
+	return found
+end
+
+-- Keymap mới hoặc vừa sửa không được dùng chữ hoa hay <S-chữ> (phím Shift+chữ)
+local function check_lowercase_keys()
+	for _, line in ipairs(added_lines()) do
+		for lhs in pairs(line_lhs(line.text)) do
+			local plain = lhs:gsub("<[^>]+>", "")
+			if lhs:find("<[sS]%-%a>") or plain:find("%u") then
+				report("uppercase", line.file, lhs .. " uses an uppercase (Shift+letter) key")
+			end
+		end
+	end
+end
+
 local function print_all(title, list)
 	if #list > 0 then
 		print(title)
@@ -144,6 +188,7 @@ local keys = collect_leader_keys()
 check_leader_keys(keys)
 check_docs(keys)
 check_groups(keys)
+check_lowercase_keys()
 print_all("Known (not failing):", warnings)
 print_all("FAIL:", failures)
 if #failures > 0 then

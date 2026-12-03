@@ -1,5 +1,6 @@
 In Neovim configuration files, literals may be used directly; the user-level rule requiring every literal to be named does not apply.
 Leader keymaps must use at most two keypresses after the leader: one group key and one action key, with no nested subgroups or conflicting mappings.
+Never use an uppercase letter (a Shift+letter key) in the lhs of a new or changed keymap, leader or not; pick a free lowercase key instead.
 
 ## Repo workflow
 
