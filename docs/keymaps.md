@@ -116,11 +116,51 @@ To search only some folders of a project, put a whitelist `.ignore` file at its 
 | `rs` | Flutter commands (Telescope) |
 
 ### Go (`j`, Go buffers only)
+Every command below runs from the module root of the current file (wherever nvim was opened), saves modified Go files first, and streams its output into one panel at the bottom while the cursor stays in the code (`lua/config/go/`). Starting a command stops the previous one. In the panel, `<CR>` on a `file.go:line` opens that location, and `i` types into the running program.
+
 | Keys | Action |
 |---|---|
-| `jt` | Run the test under the cursor (failures go to quickfix) |
-| `jf` | Run the tests of the current file |
-| `jp` | Run the tests of the current package |
+| `jt` | Run the test, table case, benchmark or fuzz seeds under the cursor |
+| `jf` / `jp` / `jy` | Run the tests of the file / package / whole module |
+| `jl` | Run the last test again |
+| `jk` | Debug the test under the cursor (set a breakpoint with `kb` first) |
+| `jq` | Stop the running test or Go command |
+| `jw` | Toggle re-running the file's tests on save |
+| `jn` | Jump to the next failed test of the project (wraps around) |
+| `jo` | Output of the test under the cursor only |
+| `jz` | Toggle the output panel (also from inside it) |
+| `jv` | Toggle the test tree (`?` inside it lists its keys) |
+| `ja` | Switch between code and test file |
+| `jb` | Build the whole module without keeping a binary |
+| `jr` | Run the program |
+| `jd` | Debug the program (set a breakpoint with `kb` first) |
+| `jc` | Measure coverage of the module and mark covered / uncovered lines |
+| `ju` | Generate a test skeleton for the function |
+| `je` | Insert `if err != nil` |
+| `js` | Fill the fields of the struct literal on the line |
+| `jg` | Add `json` tags to the struct |
+| `ji` | Implement an interface: type its name, e.g. `io.Reader` |
+| `jj` | Convert the selected JSON to a struct (visual mode; a linewise selection is replaced) |
+| `jm` | `go mod tidy` |
+| `jx` | Search every Go command |
+
+### Go tools (`v`, Go buffers only)
+| Keys | Action |
+|---|---|
+| `va` / `vx` | Generate tests for every / every exported function in the file |
+| `vb` | Open documentation in the browser |
+| `vc` | Start a doc comment |
+| `vd` | `go mod download` |
+| `ve` | Generate enum helpers (type needs an `ENUM(...)` comment) |
+| `vf` / `vg` / `vv` | `go fix` (package) / `go generate` (file) / `go vet` (module) |
+| `vh` | Hide coverage marks |
+| `vl` | Lint with golangci-lint |
+| `vm` | Generate mocks of the file's interfaces in `mocks/` |
+| `vo` | Toggle the package outline |
+| `vr` | Generate variables for the return values of a call |
+| `vs` | Add the missing cases of a switch |
+| `vt` | Remove all struct tags |
+| `vu` | Vulnerability check |
 
 `gopls` is started by go.nvim and uses the LSP keymaps above: `gd` definition, `gi` implementation, `K` signature and docs, `grr` usages, `grn` rename across files, `gra` code actions (Extract variable, Extract function, Inline call). Saving a Go file runs `goimports` (format plus imports).
 
@@ -190,7 +230,7 @@ Provided by `android-nvim-plugin`; its default `<leader>a*` mappings are disable
 | `ku` | Toggle the debug UI (scopes, stacks, breakpoints, watches, console) |
 | `kr` | Toggle the debug REPL |
 
-Stepping stays inside project code: Flutter SDK and external package libraries are not stepped into (`debugSdkLibraries` / `debugExternalPackageLibraries` are off in the launch configuration). The REPL window follows new output automatically (logpoint messages, `print`) unless you are inside it. A logpoint fires before its line runs, so it can only print variables assigned on earlier lines. While the debugger is stopped the app is frozen, so the status line shows a "paused" indicator until you continue with `kc`. When a session stops at a breakpoint, a notification names the file and line (press `kc` to continue) and nvim jumps to the tab showing that source, so a stopped app is never hidden behind the Flutter log tab. On Android, starting a Flutter session first marks the app as "being debugged" (`adb shell am set-debug-app --persistent <applicationId>`, undo with `adb shell am clear-debug-app`), so Android does not show the "isn't responding" dialog or kill the app while it is paused at a breakpoint. Breakpoints can be set or cleared while the app is running; they take effect the next time that line executes. The UI opens only when a session stops at a breakpoint (a plain `FlutterRun` through DAP does not open it) and closes when the session ends. Go uses `:GoDebug` (go.nvim, `dlv`); Dart/Flutter uses the launch configuration from flutter-tools.
+Stepping stays inside project code: Flutter SDK and external package libraries are not stepped into (`debugSdkLibraries` / `debugExternalPackageLibraries` are off in the launch configuration). The REPL window follows new output automatically (logpoint messages, `print`) unless you are inside it. A logpoint fires before its line runs, so it can only print variables assigned on earlier lines. While the debugger is stopped the app is frozen, so the status line shows a "paused" indicator until you continue with `kc`. When a session stops at a breakpoint, a notification names the file and line (press `kc` to continue) and nvim jumps to the tab showing that source, so a stopped app is never hidden behind the Flutter log tab. On Android, starting a Flutter session first marks the app as "being debugged" (`adb shell am set-debug-app --persistent <applicationId>`, undo with `adb shell am clear-debug-app`), so Android does not show the "isn't responding" dialog or kill the app while it is paused at a breakpoint. Breakpoints can be set or cleared while the app is running; they take effect the next time that line executes. The UI opens only when a session stops at a breakpoint (a plain `FlutterRun` through DAP does not open it) and closes when the session ends. Go uses `<leader>jd` / `<leader>jk` (`dlv`, `lua/config/go/debug.lua`); Dart/Flutter uses the launch configuration from flutter-tools.
 
 ### Notebook (`h`, notebook buffers only)
 

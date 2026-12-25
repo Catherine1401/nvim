@@ -50,6 +50,7 @@ return {
 					{ "<leader>r", group = "Flutter Tools", icon = " " },
 					{ "<leader>o", group = "Codex" },
 					{ "<leader>j", group = "Go" },
+					{ "<leader>v", group = "Go: công cụ khác" },
 					{ "<leader>k", group = "Debug" },
 					{ "<leader>h", group = "Notebook" },
 					{ "<leader>s", group = "Just" },

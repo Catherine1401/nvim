@@ -42,6 +42,8 @@ return {
 				-- Rust (rustaceanvim, crates.nvim)
 				"rust",
 				"toml",
+				-- Go (neotest-golang cần để tìm test)
+				"go",
 				-- Git
 				"gitignore",
 			}
