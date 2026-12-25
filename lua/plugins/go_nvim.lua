@@ -17,11 +17,13 @@ return {
 			-- Tắt inlay hint (kiểu biến, tên tham số như int, w:, a...:) mà go.nvim bật mặc định
 			lsp_inlay_hints = { enable = false },
 		})
+		-- Format đồng bộ trước khi ghi: bản chạy nền của go.nvim ghi đè nhầm file khác nếu chuyển file ngay sau khi lưu
 		vim.api.nvim_create_autocmd("BufWritePre", {
 			group = vim.api.nvim_create_augroup("GoFormat", {}),
 			pattern = "*.go",
-			callback = function()
-				require("go.format").goimports()
+			callback = function(ev)
+				-- Code đang sai cú pháp thì vẫn lưu, không báo thêm vì gopls đã báo
+				require("conform").format({ bufnr = ev.buf, formatters = { "goimports" }, timeout_ms = 2000, quiet = true })
 			end,
 		})
 	end,
