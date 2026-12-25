@@ -13,7 +13,7 @@ Press `<leader>?` to see buffer-local keymaps, or `<leader>fk` to search every k
 | `<leader><leader>` | Find files (most recently used first) |
 | `<leader>e` | Open or focus file tree |
 | `<leader>t` | Toggle terminal |
-| `<C-h/j/k/l>` | Move between windows |
+| `<C-h/j/k/l>` | Move between windows (`<C-k>` from a bottom panel returns to the last code window, not the file tree) |
 | `<S-h>` / `<S-l>` | Previous / next buffer |
 | `s` | Flash jump |
 
@@ -116,7 +116,7 @@ To search only some folders of a project, put a whitelist `.ignore` file at its 
 | `rs` | Flutter commands (Telescope) |
 
 ### Go (`j`, Go buffers only)
-Every command below runs from the module root of the current file (wherever nvim was opened), saves modified Go files first, and streams its output into one panel at the bottom while the cursor stays in the code (`lua/config/go/`). Starting a command stops the previous one. In the panel, `<CR>` on a `file.go:line` opens that location, and `i` types into the running program.
+Every command below runs from the module root of the current file (wherever nvim was opened), saves modified Go files first, and streams its output into one panel at the bottom while the cursor stays in the code (`lua/config/go/`). Starting a command stops the previous one. In the panel (`<C-j>` to enter, `<C-k>` to leave, `q` to close), `<CR>` on a `file.go:line` opens that location, and `i` types into the running program.
 
 | Keys | Action |
 |---|---|

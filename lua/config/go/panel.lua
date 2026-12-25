@@ -48,21 +48,8 @@ local function write(chan, data)
 	end
 end
 
--- Cửa sổ code để mở file: bỏ qua khung output, cây test, quickfix và cửa sổ nổi
-local function code_win()
-	for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-		local buf = vim.api.nvim_win_get_buf(win)
-		if vim.api.nvim_win_get_config(win).relative == "" and vim.bo[buf].buftype == "" then
-			return win
-		end
-	end
-end
-
 local function open_file(path, line, col)
-	local win = code_win()
-	if win then
-		vim.api.nvim_set_current_win(win)
-	else
+	if not require("config.window_focus").focus_code() then
 		vim.cmd("aboveleft split")
 	end
 	vim.cmd.edit(vim.fn.fnameescape(path))
@@ -116,6 +103,8 @@ local function reset()
 	state.chan = vim.api.nvim_open_term(state.buf, { on_input = send_input })
 	vim.bo[state.buf].scrollback = SCROLLBACK
 	vim.bo[state.buf].filetype = M.FILETYPE
+	-- Esc của terminal thường (toggleterm.lua) không áp dụng cho buffer này
+	vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { buffer = state.buf, desc = "Thoát chế độ gõ" })
 	vim.keymap.set("n", "<CR>", goto_location, { buffer = state.buf, desc = "Mở file ở dòng lỗi" })
 	if old and vim.api.nvim_buf_is_valid(old) then
 		vim.api.nvim_buf_delete(old, { force = true })

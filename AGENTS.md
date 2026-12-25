@@ -2,6 +2,12 @@ In Neovim configuration files, literals may be used directly; the user-level rul
 Leader keymaps must use at most two keypresses after the leader: one group key and one action key, with no nested subgroups or conflicting mappings.
 Never use an uppercase letter (a Shift+letter key) in the lhs of a new or changed keymap, leader or not; pick a free lowercase key instead.
 
+## Window focus
+
+- Leaving or closing a helper window (output panel, quickfix, terminal, tree, test summary...) must return the cursor to the last code window, never to neo-tree. `lua/config/window_focus.lua` is the only place that implements this; never add per-panel focus code, and use its `code_win()` / `focus_code()` to find a code window.
+- A new kind of helper window must be added to `HELPERS` in `scripts/check_focus.lua` (run by `scripts/check.lua`), and to the `close_with_q` list in `lua/config/autocmds.lua` when `q` should close it.
+- Test every change that opens, closes or moves between windows in tmux with neo-tree open; a layout without neo-tree hides this bug.
+
 ## Repo workflow
 
 Run `nvim --headless -l scripts/check.lua` after every change to `lua/`, `docs/keymaps.md`, or `scripts/`; it must exit 0. Also run `nvim --headless +qa` and confirm there is no output. Check UI behavior in tmux, not headless.

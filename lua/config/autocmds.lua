@@ -60,6 +60,9 @@ vim.api.nvim_create_autocmd("FileType", {
     "tsplayground",
     "checkhealth",
     "dap-float", -- Debugger float
+    "go-output", -- Khung output của lệnh Go
+    "neotest-output",
+    "neotest-summary",
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false

@@ -183,7 +183,17 @@ local function print_all(title, list)
 	end
 end
 
+-- Chạy thử bằng cấu hình thật: rời/đóng khung phụ khi neo-tree đang mở phải về cửa sổ code
+local function check_focus()
+	local script = ROOT .. "/scripts/check_focus.lua"
+	local result = vim.system({ vim.v.progpath, "-n", "--headless", "+luafile " .. script }, { text = true, cwd = ROOT, timeout = 60000 }):wait()
+	if result.code ~= 0 then
+		report("focus", "scripts/check_focus.lua", vim.trim(result.stdout .. result.stderr))
+	end
+end
+
 check_sizes()
+check_focus()
 local keys = collect_leader_keys()
 check_leader_keys(keys)
 check_docs(keys)

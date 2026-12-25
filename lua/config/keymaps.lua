@@ -23,9 +23,9 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Tắt highlight tìm kiếm" 
 
 -- Di chuyển giữa các cửa sổ bằng Ctrl + h/j/k/l (Thay vì Ctrl+w...)
 map("n", "<C-h>", "<C-w>h", { desc = "Qua trái" })
-map("n", "<C-j>", "<C-w>j", { desc = "Xuống dưới" })
-map("n", "<C-k>", "<C-w>k", { desc = "Lên trên" })
 map("n", "<C-l>", "<C-w>l", { desc = "Qua phải" })
+-- <C-j>/<C-k> và việc đưa con trỏ về code khi đóng khung phụ
+require("config.window_focus").setup()
 
 map('n', '<leader><Right>', ':vsplit<CR>', { desc = "Chia cửa sổ dọc" })
 map('n', '<leader><Down>', ':split<CR>', { desc = "Chia cửa sổ ngang" })
